@@ -30,3 +30,7 @@ To use ENV-VARS in the jest context you have to:
     ```"setupFiles": [
       "dotenv/config"
     ]``` 
+
+* Create file setup-tests,js where you can specify a particular .env-File
+
+`require("dotenv").config({ path: "./.env.ci" });`
