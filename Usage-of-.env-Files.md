@@ -17,16 +17,16 @@ You can also specify a different .env-File with the flag --env-var
 Some backend modules depend on a configuration via ENV-Vars. Therefore if you want to create a unit-test you have to provide these ENV-Vars.
 
 To use ENV-VARS in the jest context you have to:
-* Add to package.json
+* Add to package.json:
 
-    `"jest": {`
+    ```"jest": {`
         `"setupFiles": [`
           `"<rootDir>/test/setup-tests.js"`
         `]`
-      `},
+      `},```
 
     If you use the following code jest will use the default .env
 
-    `"setupFiles": [`
+    ```"setupFiles": [`
       `"dotenv/config"`
-    `]` 
+    `]``` 
