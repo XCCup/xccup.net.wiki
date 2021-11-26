@@ -56,3 +56,11 @@ To startup our E2E testing environment we also have to present ENV-Vars to the e
 Therefore a special .env.ci was created. This file is currently also used by the unit-tests.
 
 To use it in CI you have to specify it when starting docker-compose (see above)
+
+The backend (NodeJS) searches by default for a .env-File. To specify a different file you have to define it at the earliest possible moment in the root file of the backend (app.js)
+
+```
+if (process.env.NODE_ENV === "CI") {
+  require("dotenv").config({ path: "./.env.ci" });
+}
+```
