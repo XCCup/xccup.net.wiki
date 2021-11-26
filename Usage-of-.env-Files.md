@@ -40,6 +40,6 @@ To use ENV-VARS in the jest context you have to:
 
 * Add the following comment to the jest test file:
 
-`/**
+```/**
  * @jest-environment node
- */`
+ */```
