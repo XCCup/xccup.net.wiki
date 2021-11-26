@@ -25,7 +25,7 @@ To use ENV-VARS in the jest context you have to:
         ]
       },```
 
-    If you use the following code jest will use the default .env
+  If you use the following code jest will use the default .env
 
     ```"setupFiles": [
       "dotenv/config"
