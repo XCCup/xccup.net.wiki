@@ -19,14 +19,14 @@ Some backend modules depend on a configuration via ENV-Vars. Therefore if you wa
 To use ENV-VARS in the jest context you have to:
 * Add to package.json
 
-'''"jest": {`
-    `"setupFiles": [`
-      `"<rootDir>/test/setup-tests.js"`
-    `]`
-  `},'''
+    `"jest": {`
+        `"setupFiles": [`
+          `"<rootDir>/test/setup-tests.js"`
+        `]`
+      `},
+
+    If you use the following code jest will use the default .env
 
     `"setupFiles": [`
       `"dotenv/config"`
     `]` 
-
-Will default to .env
