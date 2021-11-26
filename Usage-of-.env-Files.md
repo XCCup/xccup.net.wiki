@@ -50,3 +50,9 @@ require("dotenv").config({ path: "./.env.ci" });
  * @jest-environment node
  */
 ```
+
+## CI
+To startup out E2E testing environment we also have to present ENV-Vars to the environemnt. 
+Therefore a special .env.ci was created. This file is currently also used by the unit-tests.
+
+To use it in CI you have to specify it when starting docker-compose (see above)
