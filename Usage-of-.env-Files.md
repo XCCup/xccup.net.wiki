@@ -1,0 +1,32 @@
+# Why
+With .env-Files we have an easy way to provide configuration options from an external source.
+
+# Where
+ENV-Vars are used by every docker container and the applications running inside them.
+ENV-Vars are also necessary for unit-test in the backend.
+
+# How to use
+
+## Docker compose
+If you start up a docker-compose environemnt, docker will look in the root folder of that docker-compose-file for an .env-File and will load these vars into the environments of the container.
+
+You can also specify a different .env-File with the flag --env-var
+e.g. `docker-compose -f docker-compose-ci.yml --env-file ./.env.ci up -d`
+
+## Backend Unit-Test
+Some backend modules depend on a configuration via ENV-Vars. Therefore if you want to create a unit-test you have to provide these ENV-Vars.
+
+To use ENV-VARS in the jest context you have to:
+* Add to package.json
+
+`"jest": {`
+    `"setupFiles": [`
+      `"<rootDir>/test/setup-tests.js"`
+    `]`
+  `},`
+
+    `"setupFiles": [`
+      `"dotenv/config"`
+    `]` 
+
+Will default to .env
