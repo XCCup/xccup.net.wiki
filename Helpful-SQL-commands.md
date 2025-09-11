@@ -6,7 +6,17 @@ set point = ST_SetSRID(ST_MakePoint(9.7243166, 49.9896976), 4326)
 where "shortName" = 'MAEUSBERG'
 ```
 
-## Find flights in date range (without year)
+# Find flights
+## By glider
+```
+SELECT *
+FROM "Flights"
+WHERE glider->>'model' = 'Mint'
+AND EXTRACT(YEAR FROM "createdAt") = 2025;
+```
+
+
+## In date range (without year)
 ```
 select * from "Flights" 
 WHERE (TO_CHAR("takeoffTime", 'MMDD') BETWEEN '0421' AND '0431')
