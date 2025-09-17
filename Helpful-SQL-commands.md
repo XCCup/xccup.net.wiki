@@ -30,7 +30,9 @@ and "siteId" in ('aa9b4b1e-24e1-4c31-ba2e-aee945a88941','4c81a555-fcba-4c79-8127
 
 ```
 UPDATE "Flights"
-SET glider = jsonb_set(glider, '{gliderClass,key}', '"C_high"')
-WHERE glider->>'model' = 'Mint'
+-- SET glider = jsonb_set(glider, '{gliderClass,key}', '"C_high"')
+-- SET glider = jsonb_set(glider, '{gliderClass,shortDescription}', '"GS Intermediate high"')
+SET glider = jsonb_set(glider, '{gliderClass,description}', '"Schirme EN C mit einer Streckung >=6,4"')
+WHERE glider->>'model' = 'Sage 105'
 AND EXTRACT(YEAR FROM "createdAt") = 2025;
 ```
