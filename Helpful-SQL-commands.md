@@ -38,7 +38,8 @@ AND EXTRACT(YEAR FROM "createdAt") = 2025;
 ```
 
 # Find active user emails
-
-select email from "Users" 
+```
+select string_agg("email"::text, ';') from "Users" 
 where "updatedAt" > '2022-02-08'
 and role != 'Inaktiv'
+```
