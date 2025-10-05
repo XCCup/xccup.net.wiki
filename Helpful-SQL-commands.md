@@ -36,3 +36,9 @@ SET glider = jsonb_set(glider, '{gliderClass,description}', '"Schirme EN C mit e
 WHERE glider->>'model' = 'Sage 105'
 AND EXTRACT(YEAR FROM "createdAt") = 2025;
 ```
+
+# Find active user emails
+
+select email from "Users" 
+where "updatedAt" > '2022-02-08'
+and role != 'Inaktiv'
