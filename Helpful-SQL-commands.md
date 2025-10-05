@@ -39,7 +39,17 @@ AND EXTRACT(YEAR FROM "createdAt") = 2025;
 
 # Find active user emails
 ```
-select string_agg("email"::text, ';') from "Users" 
-where "updatedAt" > '2022-02-08'
-and role != 'Inaktiv'
+WITH numbered AS (
+  SELECT 
+    "email",
+    ROW_NUMBER() OVER (ORDER BY "updatedAt") AS rn
+  FROM "Users"
+  WHERE "updatedAt" > '2022-02-08'
+  AND role != 'Inaktiv'
+)
+SELECT 
+  string_agg(email, '; ') AS email_group
+FROM numbered
+GROUP BY (rn - 1) / 200
+ORDER BY MIN(rn)
 ```
