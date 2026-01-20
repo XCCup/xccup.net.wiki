@@ -6,6 +6,21 @@ set point = ST_SetSRID(ST_MakePoint(9.7243166, 49.9896976), 4326)
 where "shortName" = 'MAEUSBERG'
 ```
 
+# Count T-Shirts
+```
+SELECT COUNT(*) AS "numberOfPilots"
+FROM (
+  SELECT "userId"
+  FROM "Flights"
+  WHERE "flightPoints" > 60
+    AND "takeoffTime" >= '2025-01-01'
+    AND "takeoffTime" <  '2026-01-01'
+  GROUP BY "userId"
+  HAVING COUNT(*) >= 2
+) AS pilots;
+
+```
+
 # Find flights
 ## By glider
 ```
